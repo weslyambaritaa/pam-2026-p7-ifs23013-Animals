@@ -7,6 +7,10 @@ import '../../features/plants/plants_add_screen.dart';
 import '../../features/plants/plants_detail_screen.dart';
 import '../../features/plants/plants_edit_screen.dart';
 import '../../features/plants/plants_screen.dart';
+import '../../features/animals/animals_add_screen.dart';
+import '../../features/animals/animals_detail_screen.dart';
+import '../../features/animals/animals_edit_screen.dart';
+import '../../features/animals/animals_screen.dart';
 import '../../features/profile/profile_screen.dart';
 import '../constants/route_constants.dart';
 import '../../shared/widgets/bottom_nav_widget.dart';
@@ -27,6 +31,10 @@ final GoRouter appRouter = GoRouter(
         GoRoute(
           path: RouteConstants.plants,
           builder: (context, state) => const PlantsScreen(),
+        ),
+        GoRoute(
+          path: RouteConstants.animals,
+          builder: (context, state) => const AnimalsScreen(),
         ),
         GoRoute(
           path: RouteConstants.profile,
@@ -53,6 +61,25 @@ final GoRouter appRouter = GoRouter(
       builder: (context, state) {
         final id = state.pathParameters['id'] ?? '';
         return PlantsEditScreen(plantId: id);
+      },
+    ),
+    GoRoute(
+      path: '/animals/add',
+      builder: (context, state) => const AnimalsAddScreen(),
+    ),
+    GoRoute(
+      path: '/animals/:id',
+      builder: (context, state) {
+        // ID bertipe String (UUID)
+        final id = state.pathParameters['id'] ?? '';
+        return AnimalsDetailScreen(animalId: id);
+      },
+    ),
+    GoRoute(
+      path: '/animals/:id/edit',
+      builder: (context, state) {
+        final id = state.pathParameters['id'] ?? '';
+        return AnimalsEditScreen(animalId: id);
       },
     ),
   ],

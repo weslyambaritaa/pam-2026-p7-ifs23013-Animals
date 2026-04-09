@@ -37,6 +37,12 @@ class BottomNavWidget extends StatelessWidget {
       activeIcon: Icons.eco,
     ),
     _NavItem(
+      label: 'Animals',
+      route: RouteConstants.animals,
+      icon: Icons.animation_outlined,
+      activeIcon: Icons.eco,
+    ),
+    _NavItem(
       label: 'Profile',
       route: RouteConstants.profile,
       icon: Icons.person_outline,
@@ -110,7 +116,8 @@ class BottomNavWidget extends StatelessWidget {
   int _getSelectedIndex(String location) {
     if (location == RouteConstants.home) return 0;
     if (location.startsWith(RouteConstants.plants)) return 1;
-    if (location.startsWith(RouteConstants.profile)) return 2;
+    if (location.startsWith(RouteConstants.animals)) return 2;
+    if (location.startsWith(RouteConstants.profile)) return 3;
     return 0;
   }
 }
