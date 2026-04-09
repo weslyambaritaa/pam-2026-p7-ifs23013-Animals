@@ -15,7 +15,8 @@ class PlantService {
   final http.Client _client;
 
   Future<ApiResponse<List<PlantModel>>> getPlants({String search = ''}) async {
-    final uri = Uri.parse('${ApiConstants.baseUrl}${ApiConstants.plants}')
+    // PERBAIKAN: Menggunakan ApiConstants.baseUrlPlant
+    final uri = Uri.parse('${ApiConstants.baseUrlPlant}${ApiConstants.plants}')
         .replace(queryParameters: search.isNotEmpty ? {'search': search} : null);
 
     final response = await _client.get(uri);
@@ -38,7 +39,8 @@ class PlantService {
   }
 
   Future<ApiResponse<PlantModel>> getPlantById(String id) async {
-    final uri = Uri.parse('${ApiConstants.baseUrl}${ApiConstants.plantById(id)}');
+    // PERBAIKAN: Menggunakan ApiConstants.baseUrlPlant
+    final uri = Uri.parse('${ApiConstants.baseUrlPlant}${ApiConstants.plantById(id)}');
     final response = await _client.get(uri);
 
     if (response.statusCode == 200) {
@@ -56,8 +58,6 @@ class PlantService {
   }
 
   // POST /plants — multipart/form-data
-  // Mobile : gunakan imageFile (File)
-  // Web    : gunakan imageBytes (Uint8List)
   Future<ApiResponse<String>> createPlant({
     required String nama,
     required String deskripsi,
@@ -67,7 +67,8 @@ class PlantService {
     Uint8List? imageBytes,
     String imageFilename = 'image.jpg',
   }) async {
-    final uri = Uri.parse('${ApiConstants.baseUrl}${ApiConstants.plants}');
+    // PERBAIKAN: Menggunakan ApiConstants.baseUrlPlant
+    final uri = Uri.parse('${ApiConstants.baseUrlPlant}${ApiConstants.plants}');
 
     final request = http.MultipartRequest('POST', uri)
       ..fields['nama'] = nama
@@ -100,7 +101,6 @@ class PlantService {
   }
 
   // PUT /plants/:id — multipart/form-data
-  // file opsional: jika null di keduanya, server pertahankan gambar lama
   Future<ApiResponse<void>> updatePlant({
     required String id,
     required String nama,
@@ -111,7 +111,8 @@ class PlantService {
     Uint8List? imageBytes,
     String imageFilename = 'image.jpg',
   }) async {
-    final uri = Uri.parse('${ApiConstants.baseUrl}${ApiConstants.plantById(id)}');
+    // PERBAIKAN: Menggunakan ApiConstants.baseUrlPlant
+    final uri = Uri.parse('${ApiConstants.baseUrlPlant}${ApiConstants.plantById(id)}');
 
     final request = http.MultipartRequest('PUT', uri)
       ..fields['nama'] = nama
@@ -142,7 +143,8 @@ class PlantService {
   }
 
   Future<ApiResponse<void>> deletePlant(String id) async {
-    final uri = Uri.parse('${ApiConstants.baseUrl}${ApiConstants.plantById(id)}');
+    // PERBAIKAN: Menggunakan ApiConstants.baseUrlPlant
+    final uri = Uri.parse('${ApiConstants.baseUrlPlant}${ApiConstants.plantById(id)}');
     final response = await _client.delete(uri);
 
     if (response.statusCode == 200 || response.statusCode == 204) {

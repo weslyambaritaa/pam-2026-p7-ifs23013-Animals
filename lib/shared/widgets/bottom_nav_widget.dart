@@ -39,8 +39,8 @@ class BottomNavWidget extends StatelessWidget {
     _NavItem(
       label: 'Animals',
       route: RouteConstants.animals,
-      icon: Icons.animation_outlined,
-      activeIcon: Icons.eco,
+      icon: Icons.pets_outlined,
+      activeIcon: Icons.pets,
     ),
     _NavItem(
       label: 'Profile',

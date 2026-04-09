@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 import '../../core/constants/route_constants.dart';
+import '../../core/constants/api_constants.dart'; // Tambahkan import ini
 import '../../providers/plant_provider.dart';
 import '../../shared/widgets/error_widget.dart';
 import '../../shared/widgets/loading_widget.dart';
@@ -70,12 +71,12 @@ class _PlantsDetailScreenState extends State<PlantsDetailScreen> {
       builder: (context, provider, _) {
         if (provider.status == PlantStatus.loading ||
             provider.status == PlantStatus.initial) {
-          return Scaffold(
-            appBar: const TopAppBarWidget(
+          return const Scaffold(
+            appBar: TopAppBarWidget(
               title: 'Detail Tanaman',
               showBackButton: true,
             ),
-            body: const LoadingWidget(),
+            body: LoadingWidget(),
           );
         }
 
@@ -94,12 +95,12 @@ class _PlantsDetailScreenState extends State<PlantsDetailScreen> {
 
         final plant = provider.selectedPlant;
         if (plant == null) {
-          return Scaffold(
-            appBar: const TopAppBarWidget(
+          return const Scaffold(
+            appBar: TopAppBarWidget(
               title: 'Detail Tanaman',
               showBackButton: true,
             ),
-            body: const Center(child: Text('Data tidak ditemukan.')),
+            body: Center(child: Text('Data tidak ditemukan.')),
           );
         }
 
@@ -153,10 +154,14 @@ class _PlantsDetailBody extends StatelessWidget {
                 ClipRRect(
                   borderRadius: BorderRadius.circular(12),
                   child: Image.network(
-                    plant.gambar,
+                    // PERBAIKAN: Menggunakan baseUrlPlant dan endpoint image
+                    '${ApiConstants.baseUrlPlant}/plants/${plant.id}/image',
                     width: double.infinity,
                     height: 250,
                     fit: BoxFit.cover,
+                    headers: const {
+                      "Connection": "Keep-Alive",
+                    },
                     errorBuilder: (context, error, stackTrace) => Container(
                       height: 250,
                       color: Theme.of(context).colorScheme.primaryContainer,
@@ -166,6 +171,22 @@ class _PlantsDetailBody extends StatelessWidget {
                         color: Theme.of(context).colorScheme.primary,
                       ),
                     ),
+                    loadingBuilder: (context, child, loadingProgress) {
+                      if (loadingProgress == null) return child;
+                      return SizedBox(
+                        height: 250,
+                        width: double.infinity,
+                        child: Center(
+                          child: CircularProgressIndicator(
+                            value: loadingProgress.expectedTotalBytes != null
+                                ? loadingProgress.cumulativeBytesLoaded /
+                                loadingProgress.expectedTotalBytes!
+                                : null,
+                            strokeWidth: 4,
+                          ),
+                        ),
+                      );
+                    },
                   ),
                 ),
                 const SizedBox(height: 12),
@@ -209,7 +230,7 @@ class _InfoCard extends StatelessWidget {
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.stretch, // Agar card lebar penuh
           children: [
             Text(
               title,

@@ -34,7 +34,7 @@ class _HomeBody extends StatelessWidget {
             child: Padding(
               padding: const EdgeInsets.all(16),
               child: Text(
-                '🌳 Delcom Plants 🌳',
+                '🐾 Delcom Animals 🐾',
                 style: Theme.of(context).textTheme.headlineMedium?.copyWith(
                   color: colorScheme.primary,
                 ),
@@ -48,7 +48,7 @@ class _HomeBody extends StatelessWidget {
           // Grid emoji tanaman
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
-            children: ['🌱', '🌿', '🍃', '🥬'].map((emoji) {
+            children: ['🐶', '🐱', '🦁', '🐘'].map((emoji) {
               return Card(
                 margin: const EdgeInsets.all(8),
                 elevation: 4,

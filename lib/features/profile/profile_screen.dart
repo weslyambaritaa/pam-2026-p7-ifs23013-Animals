@@ -36,7 +36,7 @@ class _ProfileBody extends StatelessWidget {
                   backgroundColor: colorScheme.primary,
                   child: ClipOval(
                     child: Image.asset(
-                      'assets/images/profile.png',
+                      'assets/images/foto_profile.png',
                       width: 110,
                       height: 110,
                       fit: BoxFit.cover,

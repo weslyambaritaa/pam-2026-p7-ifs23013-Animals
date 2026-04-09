@@ -7,7 +7,10 @@ class ApiConstants {
   /// Base URL API Delcom Plants
   /// Modifikasi username `ifs23013` sesuai dengan username kamu.
   static const String baseUrl =
-      'https://pam-2026-p4-ifs23013-be.delcom.org:8080';
+      'https://pam-2026-p4-ifs23013-be.weslyambaritaa.fun:8080';
+
+  static const String baseUrlPlant =
+      'https://pam-2026-p4-ifs18005-be.delcom.org:8080/';
 
   /// Endpoint plants
   static const String plants = '/plants';

@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 import '../../core/constants/route_constants.dart';
+import '../../core/constants/api_constants.dart'; // Tambahkan import ini
 import '../../data/models/plant_model.dart';
 import '../../providers/plant_provider.dart';
 import '../../shared/widgets/error_widget.dart';
@@ -22,7 +23,6 @@ class _PlantsScreenState extends State<PlantsScreen> {
   void initState() {
     super.initState();
     // Muat data saat pertama kali layar dibuka
-    // Menggunakan addPostFrameCallback agar tidak rebuild saat build berjalan
     WidgetsBinding.instance.addPostFrameCallback((_) {
       context.read<PlantProvider>().loadPlants();
     });
@@ -75,7 +75,7 @@ class _PlantsBody extends StatelessWidget {
   const _PlantsBody({required this.plants, required this.onOpen});
 
   final List<PlantModel> plants;
-  final ValueChanged<String> onOpen; // ID bertipe String (UUID)
+  final ValueChanged<String> onOpen;
 
   @override
   Widget build(BuildContext context) {
@@ -133,14 +133,17 @@ class _PlantItemCard extends StatelessWidget {
           padding: const EdgeInsets.all(12),
           child: Row(
             children: [
-              // Gambar tanaman dari URL statis API (/static/plants/...)
+              // Gambar tanaman menggunakan baseUrlPlant dan endpoint image
               ClipRRect(
                 borderRadius: BorderRadius.circular(8),
                 child: Image.network(
-                  plant.gambar,
+                  '${ApiConstants.baseUrlPlant}/plants/${plant.id}/image', // PERBAIKAN: Gunakan baseUrlPlant
                   width: 70,
                   height: 70,
                   fit: BoxFit.cover,
+                  headers: const {
+                    "Connection": "Keep-Alive",
+                  },
                   errorBuilder: (context, error, stackTrace) => Container(
                     width: 70,
                     height: 70,

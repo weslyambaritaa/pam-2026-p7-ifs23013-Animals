@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 import '../../core/constants/route_constants.dart';
+import '../../core/constants/api_constants.dart'; // Pastikan import ini ada
 import '../../providers/animal_provider.dart';
 import '../../shared/widgets/error_widget.dart';
 import '../../shared/widgets/loading_widget.dart';
@@ -13,7 +14,6 @@ import '../../data/models/animal_model.dart';
 class AnimalsDetailScreen extends StatefulWidget {
   const AnimalsDetailScreen({super.key, required this.animalId});
 
-  /// UUID tanaman, contoh: "550e8400-e29b-41d4-a716-446655440000"
   final String animalId;
 
   @override
@@ -34,9 +34,8 @@ class _AnimalsDetailScreenState extends State<AnimalsDetailScreen> {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Hapus Tanaman'),
-        content:
-        const Text('Apakah kamu yakin ingin menghapus tanaman ini?'),
+        title: const Text('Hapus Hewan'),
+        content: const Text('Apakah kamu yakin ingin menghapus hewan ini?'),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(false),
@@ -57,7 +56,7 @@ class _AnimalsDetailScreenState extends State<AnimalsDetailScreen> {
       final success = await provider.removeAnimal(widget.animalId);
       if (success && context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Tanaman berhasil dihapus.')),
+          const SnackBar(content: Text('Hewan berhasil dihapus.')),
         );
         context.go(RouteConstants.animals);
       }
@@ -70,19 +69,19 @@ class _AnimalsDetailScreenState extends State<AnimalsDetailScreen> {
       builder: (context, provider, _) {
         if (provider.status == AnimalStatus.loading ||
             provider.status == AnimalStatus.initial) {
-          return Scaffold(
-            appBar: const TopAppBarWidget(
-              title: 'Detail Tanaman',
+          return const Scaffold(
+            appBar: TopAppBarWidget(
+              title: 'Detail Hewan',
               showBackButton: true,
             ),
-            body: const LoadingWidget(),
+            body: LoadingWidget(),
           );
         }
 
         if (provider.status == AnimalStatus.error) {
           return Scaffold(
             appBar: const TopAppBarWidget(
-              title: 'Detail Tanaman',
+              title: 'Detail Hewan',
               showBackButton: true,
             ),
             body: AppErrorWidget(
@@ -94,12 +93,12 @@ class _AnimalsDetailScreenState extends State<AnimalsDetailScreen> {
 
         final animal = provider.selectedAnimal;
         if (animal == null) {
-          return Scaffold(
-            appBar: const TopAppBarWidget(
-              title: 'Detail Tanaman',
+          return const Scaffold(
+            appBar: TopAppBarWidget(
+              title: 'Detail Hewan',
               showBackButton: true,
             ),
-            body: const Center(child: Text('Data tidak ditemukan.')),
+            body: Center(child: Text('Data tidak ditemukan.')),
           );
         }
 
@@ -153,7 +152,7 @@ class _AnimalsDetailBody extends StatelessWidget {
                 ClipRRect(
                   borderRadius: BorderRadius.circular(12),
                   child: Image.network(
-                    animal.gambar,
+                    '${ApiConstants.baseUrl}/animals/${animal.id}/image', // Menggunakan endpoint gambar yang benar
                     width: double.infinity,
                     height: 250,
                     fit: BoxFit.cover,
@@ -161,7 +160,7 @@ class _AnimalsDetailBody extends StatelessWidget {
                       height: 250,
                       color: Theme.of(context).colorScheme.primaryContainer,
                       child: Icon(
-                        Icons.eco,
+                        Icons.pets,
                         size: 80,
                         color: Theme.of(context).colorScheme.primary,
                       ),
@@ -171,8 +170,7 @@ class _AnimalsDetailBody extends StatelessWidget {
                 const SizedBox(height: 12),
                 Text(
                   animal.nama,
-                  style:
-                  Theme.of(context).textTheme.headlineLarge?.copyWith(
+                  style: Theme.of(context).textTheme.headlineLarge?.copyWith(
                     fontWeight: FontWeight.bold,
                   ),
                   textAlign: TextAlign.center,
@@ -182,9 +180,9 @@ class _AnimalsDetailBody extends StatelessWidget {
           ),
           _InfoCard(title: 'Deskripsi', content: animal.deskripsi),
           const SizedBox(height: 16),
-          _InfoCard(title: 'Manfaat', content: animal.habitat),
+          _InfoCard(title: 'Habitat', content: animal.habitat),
           const SizedBox(height: 16),
-          _InfoCard(title: 'Efek Samping', content: animal.makananFavorit),
+          _InfoCard(title: 'Makanan Favorit', content: animal.makananFavorit),
           const SizedBox(height: 24),
         ],
       ),
@@ -209,7 +207,7 @@ class _InfoCard extends StatelessWidget {
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Text(
               title,

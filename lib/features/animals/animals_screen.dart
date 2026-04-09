@@ -9,6 +9,7 @@ import '../../providers/animal_provider.dart';
 import '../../shared/widgets/error_widget.dart';
 import '../../shared/widgets/loading_widget.dart';
 import '../../shared/widgets/top_app_bar_widget.dart';
+import '../../core/constants/api_constants.dart';
 
 class AnimalsScreen extends StatefulWidget {
   const AnimalsScreen({super.key});
@@ -137,15 +138,20 @@ class _AnimalItemCard extends StatelessWidget {
               ClipRRect(
                 borderRadius: BorderRadius.circular(8),
                 child: Image.network(
-                  animal.gambar,
+                  // Gunakan baseUrl dan arahkan ke endpoint yang tepat di backend
+                  '${ApiConstants.baseUrl}/animals/${animal.id}/image',
                   width: 70,
                   height: 70,
                   fit: BoxFit.cover,
+                  headers: const {
+                    // Jika endpoint image butuh bypass cache dari browser/network
+                    "Connection": "Keep-Alive",
+                  },
                   errorBuilder: (context, error, stackTrace) => Container(
                     width: 70,
                     height: 70,
                     color: colorScheme.primaryContainer,
-                    child: Icon(Icons.eco, color: colorScheme.primary),
+                    child: Icon(Icons.eco, color: colorScheme.primary), // Catatan: kamu bisa ubah Icons.eco jadi Icons.pets
                   ),
                   loadingBuilder: (context, child, loadingProgress) {
                     if (loadingProgress == null) return child;
